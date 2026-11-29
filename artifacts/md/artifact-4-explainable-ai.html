@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual guide to explaining and validating generative AI, by Tirumala Raju Killamsetti.">
+<title>Explainable AI | Portfolio Artifact 4</title>
+<style>
+:root{--navy:#14213d;--blue:#214fae;--teal:#08747d;--gold:#ac630c;--ink:#172033;--muted:#48576e;--paper:#f5f7fb;--line:#dfe5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #bf7512;outline-offset:4px}
+.wrap{width:min(1120px,90%);margin:auto}
+.top{background:var(--navy);color:white}
+.top .wrap,.links,.section-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem}
+.top .wrap{justify-content:space-between;padding-block:.75rem}
+.links a,.links span{color:#e9efff;padding:.4rem .65rem;display:inline-block;border-radius:20px;font-size:.9rem}
+.links a[aria-current]{background:white;color:var(--navy);font-weight:700;text-decoration:none}
+.links span{color:#c3cce0}
+.author{font-weight:700}
+.skip{position:absolute;top:0;left:1rem;background:white;padding:.7rem;transform:translateY(-120%);z-index:3}
+.skip:focus{transform:none}
+.hero{background:linear-gradient(125deg,#14213d,#1d3d78 65%,#08747d);color:white;padding:clamp(48px,8vw,90px) 0}
+.hero h1{font-size:clamp(2.4rem,7vw,4.9rem);line-height:1.06;margin:.2em 0}
+.hero p{max-width:660px;color:#e5edff;font-size:1.12rem;margin:1rem 0 1.5rem}
+.eyebrow{color:#c4d9ff;text-transform:uppercase;letter-spacing:.13em;font-size:.8rem}
+.button{background:white;color:var(--navy);border-radius:30px;padding:.65rem 1rem;display:inline-block;font-weight:700}
+.section-nav{background:white;border-bottom:1px solid var(--line)}
+.section-nav .wrap{padding-block:.75rem;gap:.4rem 1.35rem}
+section{margin:2.6rem 0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;margin:0 0 .6rem}
+h3{line-height:1.3;margin:0 0 .45rem}
+p{margin:.4rem 0 .9rem}
+.lead{color:var(--muted);max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(15px,3vw,23px);box-shadow:0 8px 25px #1720330b}
+.card{border-top:4px solid var(--blue)}
+.card:nth-child(even){border-top-color:var(--teal)}
+.card p:last-child,.panel p:last-child{margin-bottom:0}
+.callout{background:#e9f6f5;border-left:4px solid var(--teal);border-radius:8px;padding:1rem;margin:1rem 0}
+.flow{padding:0;list-style-position:inside;counter-reset:step}
+.flow li::marker{font-weight:bold;color:var(--blue)}
+.flow strong{display:inline}
+details{border-top:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin:.7rem 0}
+caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead{background:#eaf0ff}
+.metric{white-space:nowrap;font-weight:700;color:var(--teal)}
+footer{background:var(--navy);color:#e5edff;text-align:center;padding:1.5rem 5vw}
+footer a{color:#d2e4ff}
+@media(max-width:530px){th,td{padding:.4rem}.metric{white-space:normal}.links{column-gap:.05rem}.links a,.links span{padding:.35rem}.top .wrap{gap:.3rem}}
+@media print{.top,.section-nav,.button,.skip,footer{display:none}.hero{background:white;color:black;padding:1rem 0}.hero p,.eyebrow{color:#172033}.card,.panel{box-shadow:none;break-inside:avoid}body{background:white}.wrap{width:100%}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap">
+<nav class="links" aria-label="Portfolio artifacts">
+<a href="https://tiru506.github.io/iwu-portfolio/artifacts/md/artifact-1.html">Artifact-1</a>
+<a href="https://tiru506.github.io/iwu-portfolio/artifacts/md/artifact-2-neural-networks.html">Artifact-2</a>
+<a href="https://tiru506.github.io/iwu-portfolio/artifacts/md/artifact-3-training-generative-ai-models.html">Artifact-3</a>
+<a href="#top" aria-current="page">Artifact-4</a>
+<span>Artifact-5 <small>(unpublished)</small></span>
+</nav>
+<span class="author">Tirumala Raju Killamsetti</span>
+</div></div>
+<header class="hero"><div class="wrap">
+<span class="eyebrow">Professional Portfolio · Artifact 4</span>
+<h1>Explainable AI</h1>
+<p>How do we understand an AI answer, and how do we know when to rely on it? A visual guide to explaining and validating large language models.</p>
+<a class="button" href="#example">Explore the fraud review example</a>
+</div></header>
+<nav class="section-nav" aria-label="On this page"><div class="wrap">
+<a href="#overview">Overview</a><a href="#challenges">Challenges</a><a href="#industry">Industry research</a><a href="#validation">Validation</a><a href="#example">Example</a><a href="#reflection">Design rationale</a><a href="#references">References</a>
+</div></nav>
+<main class="wrap" id="main">
+<section id="overview">
+<h2>What makes an AI answer explainable?</h2>
+<p class="lead">Explainable AI (XAI) helps people understand how a system works and what evidence supports a particular output. For GPT, Claude, Gemini, and Llama, that might mean showing the records behind a summary, explaining where the system struggles, or testing which inputs change its answer.</p>
+<div class="grid">
+<article class="card"><h3>Explain the output</h3><p>Give the reviewer a reason they can understand and evidence they can inspect.</p></article>
+<article class="card"><h3>Validate the behavior</h3><p>Test fresh examples, rare cases, and changes in wording before relying on the system.</p></article>
+<article class="card"><h3>Measure the errors</h3><p>Track what the system gets right, what it misses, and who is affected by its mistakes.</p></article>
+</div>
+<p class="callout">In finance, healthcare, and law, a reviewer needs enough information to catch an error and decide whether to act, investigate, or override the AI’s recommendation. <a href="#ref-nist">NIST risk guidance</a></p>
+</section>
+<section id="challenges">
+<h2>Why explanations are hard</h2>
+<div class="grid">
+<article class="card"><h3>Distributed decisions</h3><p>Many small calculations across layers contribute to each answer. A single word or internal signal rarely explains the whole result.</p></article>
+<article class="card"><h3>Persuasive rationales</h3><p>A step-by-step answer can sound convincing while leaving out a factor that changed the response. Verify key claims against original evidence. <a href="#ref-cot">Chain-of-thought study</a></p></article>
+<article class="card"><h3>Data gaps and bias</h3><p>Skewed training examples and imperfect labels can make errors more common for underrepresented groups. Compare results across relevant groups and languages.</p></article>
+<article class="card"><h3>Oversight and disclosure</h3><p>Article 13 of the EU AI Act calls for sufficient transparency and instructions for deployers of covered high-risk systems, including performance limitations and oversight information. <a href="#ref-eu">Article 13</a></p></article>
+</div>
+</section>
+<section id="industry">
+<h2>How industry is improving transparency</h2>
+<p class="lead">Internal research examines how a model produces an answer. Public documentation helps teams decide where and how to use a model.</p>
+<div class="grid">
+<article class="card"><h3>OpenAI · GPT-4</h3><p>Sparse autoencoders separate overlapping activity into patterns that researchers can inspect and try to label. <a href="#ref-openai">GPT-4 feature research</a></p></article>
+<article class="card"><h3>Anthropic · Claude</h3><p>Circuit tracing maps some of the connections between internal patterns that contributed to a Claude output. <a href="#ref-claude">Circuit tracing study</a></p></article>
+<article class="card"><h3>Google DeepMind · Gemini and Gemma</h3><p>Google publishes information about its Gemini models. Its Gemma Scope 2 interpretability tools let researchers inspect activity across layers of the separate Gemma 3 family. <a href="#ref-google">Google resources</a></p></article>
+<article class="card"><h3>Meta · Llama</h3><p>The Llama 4 Scout model card reports intended uses, benchmark results, and safety evaluation, giving reviewers a starting point for their own tests. <a href="#ref-meta">Llama 4 model card</a></p></article>
+</div>
+<div class="callout">
+<strong>How to test an explanation</strong>
+<p>Attention maps show which input pieces a model emphasizes. Probes test whether internal activity contains information about a concept. Both can suggest where to look. To test whether a factor influenced the answer, change it under controlled conditions and check how the output responds. <a href="#ref-attention">Attention research</a></p>
+</div>
+</section>
+<section id="validation">
+<h2>Validate before and after release</h2>
+<ol class="grid flow">
+<li class="card"><strong>Set the standard</strong><p>Define the task, common risks, and acceptable error limits before testing.</p></li>
+<li class="card"><strong>Use fresh cases</strong><p>Keep test examples separate from development. Include ordinary, rare, and ambiguous cases.</p></li>
+<li class="card"><strong>Review failures</strong><p>Have domain reviewers check outputs and cited evidence. Compare error rates across groups and retest with paraphrases or missing details.</p></li>
+<li class="card"><strong>Monitor and retest</strong><p>Log model and prompt versions, test results, and reviewer decisions. Repeat evaluations after changes or spikes in errors.</p></li>
+</ol>
+<p class="lead">For open-ended answers, reviewers can score factual accuracy and the share of checkable claims supported by cited evidence. For binary decisions, a confusion matrix shows the four possible outcomes and supports metrics such as precision and recall. <a href="#ref-nist">NIST risk guidance</a></p>
+</section>
+<section id="example">
+<h2>Worked example · Reviewing fraud alerts</h2>
+<div class="panel">
+<p>Imagine an LLM reviews 100 fictional transactions and recommends which ones to investigate. Analysts confirm 20 fraud cases. The model explains a flag by citing a change in location and several transactions in a short time. A reviewer verifies those signals against the records before acting.</p>
+<table>
+<caption>Confusion matrix for 100 fictional transactions</caption>
+<thead><tr><th scope="col">Model decision</th><th scope="col">Fraud</th><th scope="col">Legitimate</th></tr></thead>
+<tbody><tr><th scope="row">Flagged</th><td>16 true positives</td><td>8 false positives</td></tr><tr><th scope="row">Cleared</th><td>4 false negatives</td><td>72 true negatives</td></tr></tbody>
+</table>
+<table>
+<caption>What the metrics tell the reviewer</caption>
+<thead><tr><th scope="col">Metric</th><th scope="col">Result</th><th scope="col">Interpretation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Accuracy</th><td class="metric">88%</td><td>88 of 100 decisions were correct.</td></tr>
+<tr><th scope="row">Precision</th><td class="metric">66.7%</td><td>16 of 24 flagged cases were fraud.</td></tr>
+<tr><th scope="row">Recall</th><td class="metric">80%</td><td>16 of 20 fraud cases were caught.</td></tr>
+<tr><th scope="row">F1 score</th><td class="metric">72.7%</td><td>Combines precision and recall into one score.</td></tr>
+</tbody>
+</table>
+<details><summary>How could the team follow up?</summary><p>Review the four missed fraud cases and eight false alerts, compare performance by transaction channel and region, and check whether the cited records really support each explanation. Test any changes on a fresh set of cases.</p></details>
+</div>
+</section>
+<section id="reflection">
+<h2>Design rationale</h2>
+<div class="panel">
+<p>This artifact explains how people can assess outputs from GPT, Claude, Gemini, and Llama. I used short cards to compare common challenges and industry approaches, then arranged the validation steps in the order a team would use them. The fraud example connects model evaluation to a familiar business decision and shows how accuracy can look strong even when a system misses fraud and flags legitimate transactions.</p>
+<p>Explainability helps reviewers inspect the evidence behind an answer. Validation shows how the model behaves on unfamiliar cases, and performance metrics show where its errors matter. I used a small fictional dataset and labeled tables so readers can check the calculations and understand what each score means for a human reviewer.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li id="ref-openai">Wu, J., Gao, L., du Tour, T. L., &amp; Tillman, H. (2024). <a href="https://openai.com/index/extracting-concepts-from-gpt-4/">Extracting concepts from GPT-4</a>. OpenAI.</li>
+<li id="ref-claude">Anthropic. (2025). <a href="https://www.anthropic.com/research/tracing-thoughts-language-model">Tracing the thoughts of a large language model</a>.</li>
+<li id="ref-google">Google DeepMind. <a href="https://deepmind.google/models/gemini/">Gemini model information</a> and <a href="https://deepmind.google/blog/gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior/">Gemma Scope 2 research</a>.</li>
+<li id="ref-meta">Meta. (2025). <a href="https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct">Llama 4 Scout model card</a>.</li>
+<li id="ref-cot">Anthropic. (2025). <a href="https://www.anthropic.com/research/reasoning-models-dont-say-think">Reasoning models don’t always say what they think</a>.</li>
+<li id="ref-attention">Jain, S., &amp; Wallace, B. C. (2019). <a href="https://aclanthology.org/N19-1357/">Attention is not explanation</a>.</li>
+<li id="ref-nist">National Institute of Standards and Technology. (2024). <a href="https://doi.org/10.6028/NIST.AI.600-1">Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</a>.</li>
+<li id="ref-eu">European Commission. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-13">EU AI Act, Article 13</a>.</li>
+</ul>
+</section>
+</main>
+<footer>
+<p>© 2026 Tirumala Raju Killamsetti · Professional Portfolio</p>
+<p><a href="https://tiru506.github.io/iwu-portfolio/">Portfolio home</a> · <a href="https://tiru506.github.io/iwu-portfolio/Bio.html">About me and skills</a> · <a href="https://tiru506.github.io/iwu-portfolio/artifacts.html">Work samples</a> · <a href="#top">Back to top</a></p>
+</footer>
+</body>
+</html>
