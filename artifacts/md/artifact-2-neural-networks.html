@@ -12,8 +12,10 @@ a{color:var(--blue)}.topbar{background:var(--navy);color:white;text-align:right;
 .wrap{max-width:1120px;margin:auto}.eyebrow{color:#b9d8ff;text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:700}
 h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.08;margin:12px 0 18px}.hero p{max-width:760px;color:#e5edff;font-size:1.12rem}
 .btn{display:inline-block;padding:10px 18px;border:1px solid #fff;border-radius:30px;color:white;text-decoration:none;font-weight:700;margin:10px 8px 0 0}.btn.primary{background:white;color:#17366e}
-nav{position:sticky;top:0;background:#fffffff2;border-bottom:1px solid var(--line);z-index:4}nav .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 5vw}nav a{text-decoration:none;color:#34415a;font-size:.9rem;font-weight:650}
-main{max-width:1120px;margin:auto;padding:28px 5vw 60px}section{margin:30px 0 44px;scroll-margin-top:80px}
+.section-nav{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}
+.section-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;padding-block:.75rem;padding:12px 5vw}
+.section-nav a{text-decoration:none;color:#34415a;font-size:.9rem;font-weight:600}
+main{max-width:1120px;margin:auto;padding:28px 5vw 60px}section{margin:30px 0 44px;scroll-margin-top:90px}
 h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;margin:0 0 8px}h3{margin:0 0 8px}.lead{color:var(--muted);max-width:850px;margin:0 0 18px}
 .card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 10px 28px #1720330d}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.component{border-top:4px solid var(--blue)}.component:nth-child(2n){border-top-color:var(--teal)}.component:nth-child(3n){border-top-color:var(--gold)}.component p{color:var(--muted);margin:0}
@@ -35,7 +37,7 @@ footer{background:var(--navy);color:#dbe5f7;text-align:center;padding:25px 5vw;f
 <p>A visual introduction to how artificial neural networks receive information, learn patterns, and produce predictions. This artifact explains the main components in clear, everyday language.</p>
 <a class="btn primary" href="#architecture">Explore the network</a><a class="btn" href="https://playground.tensorflow.org/" target="_blank" rel="noopener">Open Neural Network Playground ↗</a>
 </div></header>
-<nav><div class="wrap"><a href="#introduction">Introduction</a><a href="#architecture">Architecture</a><a href="#components">Components</a><a href="#learning">How it learns</a><a href="#playground">Playground activity</a><a href="#reflection">Reflection</a><a href="#references">References</a></div></nav>
+<nav class="section-nav" aria-label="On this page"><div class="wrap"><a href="#introduction">Introduction</a><a href="#architecture">Architecture</a><a href="#components">Components</a><a href="#learning">How it learns</a><a href="#playground">Playground activity</a><a href="#reflection">Reflection</a><a href="#references">References</a></div></nav>
 <main>
 <section id="introduction"><h2>1. Introduction</h2><p class="lead">A neural network is a machine learning model inspired in a general way by the connected structure of the human brain. It is made of connected processing units called neurons. A network learns patterns from examples and uses what it has learned to make predictions.</p>
 <div class="two"><div class="card"><h3>Why neural networks matter</h3><p>Neural networks are used in image recognition, speech processing, language tools, fraud detection, forecasting, and many other applications. They are useful when a problem contains patterns that may be difficult to describe with simple rules.</p></div>
