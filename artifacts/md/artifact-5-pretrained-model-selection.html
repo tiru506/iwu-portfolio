@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A benchmark decision matrix for pretrained NLP, vision, and tabular models, by Tirumala Raju Killamsetti.">
+<title>Choosing a Pretrained Model | Portfolio Artifact 5</title>
+<style>
+:root{--navy:#14213d;--blue:#214fae;--teal:#08747d;--gold:#ac630c;--ink:#172033;--muted:#48576e;--paper:#f5f7fb;--line:#dfe5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+a{color:var(--blue);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #bf7512;outline-offset:4px}
+.wrap{width:min(1120px,90%);margin:auto}
+.top{background:var(--navy);color:white}
+.top .wrap,.links,.section-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem}
+.top .wrap{justify-content:space-between;padding-block:.75rem}
+.links a,.links span{color:#e9efff;padding:.4rem .65rem;display:inline-block;border-radius:20px;font-size:.9rem}
+.links a[aria-current]{background:white;color:var(--navy);font-weight:700;text-decoration:none}
+.links span{color:#c3cce0}
+.author{font-weight:700}
+.skip{position:absolute;top:0;left:1rem;background:white;padding:.7rem;transform:translateY(-120%);z-index:3}
+.skip:focus{transform:none}
+.hero{background:linear-gradient(125deg,#14213d,#1d3d78 65%,#08747d);color:white;padding:clamp(48px,8vw,90px) 0}
+.hero h1{font-size:clamp(2.4rem,7vw,4.9rem);line-height:1.06;margin:.2em 0}
+.hero p{max-width:660px;color:#e5edff;font-size:1.12rem;margin:1rem 0 1.5rem}
+.eyebrow{color:#c4d9ff;text-transform:uppercase;letter-spacing:.13em;font-size:.8rem}
+.button{background:white;color:var(--navy);border-radius:30px;padding:.65rem 1rem;display:inline-block;font-weight:700}
+.section-nav{background:white;border-bottom:1px solid var(--line)}
+.section-nav .wrap{padding-block:.75rem;gap:.4rem 1.35rem}
+section{margin:2.6rem 0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;margin:0 0 .6rem}
+h3{line-height:1.3;margin:0 0 .45rem}
+p{margin:.4rem 0 .9rem}
+.lead{color:var(--muted);max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:1rem}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(15px,3vw,23px);box-shadow:0 8px 25px #1720330b}
+.card{border-top:4px solid var(--blue)}
+.card:nth-child(even){border-top-color:var(--teal)}
+.card p:last-child,.panel p:last-child{margin-bottom:0}
+.callout{background:#e9f6f5;border-left:4px solid var(--teal);border-radius:8px;padding:1rem;margin:1rem 0}
+.flow{padding:0;list-style-position:inside;counter-reset:step}
+.flow li::marker{font-weight:bold;color:var(--blue)}
+.flow strong{display:inline}
+details{border-top:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin:.7rem 0}
+caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead{background:#eaf0ff}
+.metric{white-space:nowrap;font-weight:700;color:var(--teal)}
+footer{background:var(--navy);color:#e5edff;text-align:center;padding:1.5rem 5vw}
+footer a{color:#d2e4ff}
+@media(max-width:530px){th,td{padding:.4rem}.metric{white-space:normal}.links{column-gap:.05rem}.links a,.links span{padding:.35rem}.top .wrap{gap:.3rem}}
+@media print{.top,.section-nav,.button,.skip,footer{display:none}.hero{background:white;color:black;padding:1rem 0}.hero p,.eyebrow{color:#172033}.card,.panel{box-shadow:none;break-inside:avoid}body{background:white}.wrap{width:100%}}
+
+.matrix-scroll{overflow-x:auto}
+.matrix-scroll:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+table{min-width:760px}
+td strong{color:var(--navy)}
+.domain{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
+.language th{background:#eef2ff;border-left:4px solid var(--blue)}
+.vision th{background:#e9f6f5;border-left:4px solid var(--teal)}
+.tabular th{background:#fff4e4;border-left:4px solid var(--gold)}
+.matrix-footnote{font-size:.9rem;color:var(--muted)}
+@media print{table{min-width:0;font-size:.83rem}.matrix-scroll{overflow:visible}tr{break-inside:avoid}thead{display:table-header-group}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><div class="wrap">
+<nav class="links" aria-label="Portfolio artifacts">
+<a href="https://tiru506.github.io/iwu-portfolio/artifacts/md/artifact-1.html">Artifact-1</a>
+<a href="https://tiru506.github.io/iwu-portfolio/artifacts/md/artifact-2-neural-networks.html">Artifact-2</a>
+<a href="https://tiru506.github.io/iwu-portfolio/artifacts/md/artifact-3-training-generative-ai-models.html">Artifact-3</a>
+<a href="https://tiru506.github.io/iwu-portfolio/artifacts/md/artifact-4-explainable-ai.html">Artifact-4</a>
+<a href="#top" aria-current="page">Artifact-5</a>
+</nav><span class="author">Tirumala Raju Killamsetti</span>
+</div></div>
+<header class="hero"><div class="wrap">
+<span class="eyebrow">Professional Portfolio · Artifact 5</span>
+<h1>Choosing a Pretrained Model</h1>
+<p>Five models across language, image, and tabular classification. Compare what each model gets right, how fast it runs, and how you can investigate its mistakes.</p>
+<a class="button" href="#matrix">View the decision matrix</a>
+</div></header>
+<nav class="section-nav" aria-label="On this page"><div class="wrap">
+<a href="#overview">Overview</a><a href="#method">Methodology</a><a href="#matrix">Decision matrix</a><a href="#recommendations">Recommendations</a><a href="#conclusion">Conclusion</a><a href="#references">References</a>
+</div></nav>
+<main class="wrap" id="main">
+<section id="overview">
+<h2>What makes a model a good fit?</h2>
+<p class="lead">A model has to make useful predictions, run within the available time and memory, and give reviewers a way to investigate errors. For example, a camera model could score well on a public benchmark but rely on the background instead of the product in an inspection photo. Checking what influences a prediction can reveal problems that an accuracy score misses.</p>
+</section>
+<section id="method">
+<h2>How I compared the models</h2>
+<p>I selected two related language models, two image classifiers with ImageNet weights, and one transformer pretrained on synthetic tabular datasets. I used published research and Torchvision checkpoint documentation. The figures below come from those sources. I did not run new benchmarks.</p>
+<div class="grid">
+<article class="card"><h3>Model size</h3><p>Parameter counts show how many learned values a model stores. The vision rows also show checkpoint file size. Runtime memory depends on numerical precision, inputs, and intermediate calculations.</p></article>
+<article class="card"><h3>Predictive performance</h3><p>SST-2 measures sentiment classification accuracy. ImageNet top-1 measures how often the first label is correct. ROC AUC measures how well a model ranks examples of different classes across decision thresholds.</p></article>
+<article class="card"><h3>Inference speed</h3><p>The language figures cover a full dataset pass. The vision figures are embedded CPU timings. The tabular figure is a mean per benchmark split on a GPU. Compare times only within a shared setup.</p></article>
+</div>
+</section>
+<section id="matrix">
+<h2>Decision matrix</h2>
+<p id="matrix-note" class="lead">On narrow screens, scroll the table horizontally. Each row shows the benchmark and timing setup behind its numbers.</p>
+<div class="panel">
+<div class="matrix-scroll" role="region" aria-label="Scrollable model comparison" aria-describedby="matrix-note" tabindex="0">
+<table>
+<caption>Published results for five pretrained classifiers</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Accuracy or AUC</th><th scope="col">Inference speed</th><th scope="col">How to inspect predictions</th></tr></thead>
+<tbody>
+<tr class="language"><th scope="row">BERT Base<span class="domain">NLP</span></th><td><strong>110M</strong> parameters</td><td><strong>92.7%</strong> SST-2 development accuracy</td><td><strong>668 s</strong> for the STS-B pass on CPU, batch 1</td><td>Change or remove key phrases and check how much the score moves. <a href="#ref-language">[1]</a></td></tr>
+<tr class="language"><th scope="row">DistilBERT<span class="domain">NLP</span></th><td><strong>66M</strong> parameters</td><td><strong>91.3%</strong> SST-2 development accuracy</td><td><strong>410 s</strong> for the same STS-B pass</td><td>Repeat the phrase checks to see which decisions changed after distillation. <a href="#ref-language">[1]</a></td></tr>
+<tr class="vision"><th scope="row">MobileNetV3 Large<span class="domain">Computer vision · V2 weights</span></th><td><strong>5.48M</strong> parameters<br>21.1 MB checkpoint</td><td><strong>75.27%</strong> ImageNet-1K top-1</td><td><strong>103.40 ms</strong> on TI AM68A CPU</td><td>Use Grad-CAM to inspect the image regions that contributed to a class score. <a href="#ref-mobile">[2]</a> <a href="#ref-speed">[4]</a> <a href="#ref-cam">[6]</a></td></tr>
+<tr class="vision"><th scope="row">EfficientNet-B0<span class="domain">Computer vision · V1 weights</span></th><td><strong>5.29M</strong> parameters<br>20.5 MB checkpoint</td><td><strong>77.69%</strong> ImageNet-1K top-1</td><td><strong>219.61 ms</strong> on the same TI AM68A CPU</td><td>Use Grad-CAM and mask suspect areas to test whether the score changes. <a href="#ref-efficient">[3]</a> <a href="#ref-speed">[4]</a> <a href="#ref-cam">[6]</a></td></tr>
+<tr class="tabular"><th scope="row">TabPFN<span class="domain">Tabular · original 2023 ensemble</span></th><td><strong>25.82M</strong> parameters in the shared checkpoint</td><td><strong>0.934</strong> mean one-vs-one ROC AUC<br>87.9% mean accuracy</td><td><strong>0.617 s</strong> mean per split on RTX 2080 Ti, using labeled context</td><td>Test how plausible changes to one feature affect the prediction. Check related features together. <a href="#ref-tabular">[5]</a></td></tr>
+</tbody></table>
+</div>
+<p class="matrix-footnote">The TabPFN results cover 18 small numerical datasets from OpenML-CC18. Its timing includes prediction with labeled examples as context and involves no task-specific weight updates. The two vision timings are for the original architectures on the CPU.</p>
+</div>
+</section>
+<section id="recommendations">
+<h2>What I would choose and why</h2>
+<div class="grid">
+<article class="card"><h3>NLP · Route support messages</h3><p>Start with DistilBERT for a high-volume queue. It used 40% fewer parameters and completed the reported CPU pass in about 39% less time, with a 1.4 percentage-point drop on the sentiment benchmark. Keep BERT Base in the trial if it catches more urgent messages. Compare per-label recall on real tickets and test negations such as “I can’t log in.” These models classify text. A text-generation project needs a separate benchmark. <a href="#ref-language">[1]</a></p></article>
+<article class="card"><h3>Vision · Inspect products</h3><p>Try MobileNetV3 Large first for a CPU-only inspection device. Try EfficientNet-B0 when missing a defect costs more than extra processing time. EfficientNet had about 2.42 percentage points higher top-1 accuracy with slightly fewer parameters, yet took about 2.12 times as long on the benchmark CPU. Test both on the actual camera, lighting, and hardware, and check whether explanations highlight the defect. <a href="#ref-mobile">[2]</a> <a href="#ref-efficient">[3]</a> <a href="#ref-speed">[4]</a></p></article>
+<article class="card"><h3>Tabular · Triage service requests</h3><p>Try TabPFN for a small, clean dataset of numerical records. The published comparison used up to 1,000 training examples, 100 numerical features, and 10 classes. Compare it with logistic regression for readable feature coefficients and with a tree baseline if the data is larger or has missing and categorical values. Measure performance at the decision threshold reviewers will use. <a href="#ref-tabular">[5]</a></p></article>
+</div>
+<p class="callout"><strong>Budget time for explanations.</strong> Phrase edits, heatmaps, and feature changes help investigate individual predictions. Their extra computation can affect response time. Check whether each explanation is stable under reasonable input changes and whether it helps a reviewer spot a mistake.</p>
+</section>
+<section id="conclusion">
+<h2>Conclusion</h2>
+<div class="panel"><p>Model size, speed, accuracy, and explainability answer different questions. EfficientNet-B0’s smaller checkpoint and slower CPU result show why size alone cannot predict latency. I would use published benchmarks to build a shortlist, then compare the candidates on the same held-out data and deployment hardware. The final choice should meet the project’s error limits, response-time budget, and review needs.</p></div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ol>
+<li id="ref-language">Sanh, V., Debut, L., Chaumond, J., &amp; Wolf, T. (2019). <a href="https://arxiv.org/abs/1910.01108">DistilBERT, a distilled version of BERT</a>. Tables 1 and 3.</li>
+<li id="ref-mobile">PyTorch. <a href="https://docs.pytorch.org/vision/main/models/generated/torchvision.models.mobilenet_v3_large.html">MobileNetV3 Large pretrained weights</a>. ImageNet-1K V2.</li>
+<li id="ref-efficient">PyTorch. <a href="https://docs.pytorch.org/vision/main/models/generated/torchvision.models.efficientnet_b0.html">EfficientNet-B0 pretrained weights</a>. ImageNet-1K V1.</li>
+<li id="ref-speed"><a href="https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/ei/36/3/MOBMU-322">Model surgery: Run any neural network on embedded processors</a> (2024). Original-model CPU benchmarks.</li>
+<li id="ref-tabular">Hollmann, N., Müller, S., Eggensperger, K., &amp; Hutter, F. (2023). <a href="https://arxiv.org/abs/2207.01848">TabPFN: A transformer that solves small tabular classification problems in a second</a>. Table 1 and Appendices E.1 and F.1.</li>
+<li id="ref-cam">Selvaraju, R. R., et al. (2017). <a href="https://openaccess.thecvf.com/content_iccv_2017/html/Selvaraju_Grad-CAM_Visual_Explanations_ICCV_2017_paper.html">Grad-CAM: Visual explanations from deep networks via gradient-based localization</a>.</li>
+</ol>
+</section>
+</main>
+<footer>
+<p>© 2026 Tirumala Raju Killamsetti · Professional Portfolio</p>
+<p><a href="https://tiru506.github.io/iwu-portfolio/">Portfolio home</a> · <a href="https://tiru506.github.io/iwu-portfolio/Bio.html">About me and skills</a> · <a href="https://tiru506.github.io/iwu-portfolio/artifacts.html">Work samples</a> · <a href="#top">Back to top</a></p>
+</footer>
+</body>
+</html>
